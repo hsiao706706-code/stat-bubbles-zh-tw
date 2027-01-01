@@ -94,7 +94,7 @@ export default function Header({
             name="使用說明"
             icon={<QuestionMark />}
             href={
-              "https://github.com/SeamusFinlayson/Bubbles-for-Owlbear-Rodeo?tab=readme-ov-file#how-it-works"
+              "https://github.com/hsiao706706-code/stat-bubbles-zh-tw#功能"
             }
           />
           <LinkButton
