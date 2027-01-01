@@ -107,20 +107,20 @@ export function SceneTokensTable({
                   }
                 />
               )}
-              <TableHead>Token</TableHead>
+              <TableHead>棋子</TableHead>
               {appState.operation === "none" && playerRole === "GM" && (
-                <TableHead>Access</TableHead>
+                <TableHead>權限</TableHead>
               )}
               {appState.operation !== "damage" && (
-                <TableHead title="Hit Points / Maximum Hit Points, Temporary Hit Points">
+                <TableHead title="生命值／生命值上限、暫時生命值">
                   Stats
                 </TableHead>
               )}
               {appState.operation === "damage" && (
                 <>
-                  <TableHead>Multiplier</TableHead>
-                  <TableHead>Damage</TableHead>
-                  <TableHead>New Hit Points</TableHead>
+                  <TableHead>倍率</TableHead>
+                  <TableHead>傷害</TableHead>
+                  <TableHead>新生命值</TableHead>
                 </>
               )}
             </TableRow>
@@ -362,8 +362,8 @@ function AccessButton({
             size={"icon"}
             name={
               token.hideStats
-                ? "Make Stats Visible to Players"
-                : "Hide Stats from players"
+                ? "向玩家顯示數值"
+                : "對玩家隱藏數值"
             }
             onClick={() =>
               handleHiddenUpdate(token.item.id, token.hideStats, setTokens)
@@ -379,7 +379,7 @@ function AccessButton({
           </Button>
         </TooltipTrigger>
         <TooltipContent side="right">
-          {token.hideStats ? "Dungeon Master Only" : "Player Editable"}
+          {token.hideStats ? "僅限 DM" : "玩家可編輯"}
         </TooltipContent>
       </Tooltip>
     </TableCell>
