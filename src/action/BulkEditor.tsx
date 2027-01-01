@@ -172,13 +172,13 @@ export default function BulkEditor(): JSX.Element {
     if (playerRole === "PLAYER")
       return (
         <div className="flex h-full items-start justify-center p-2 text-mirage-400 dark:text-mirage-600">
-          Token list is GM only.
+          只有 DM 能查看棋子清單。
         </div>
       );
     if (selectedTokens.length === 0)
       return (
         <div className="flex h-full items-start justify-center p-2 text-mirage-400 dark:text-mirage-600">
-          The tokens you most recently selected on the map will be visible here.
+          此處會顯示你最近在地圖上選取的棋子。
         </div>
       );
 
@@ -243,8 +243,8 @@ function ChangeShowItemsButton({
       }
     >
       {appState.showItems === "ALL"
-        ? "Show Only Selected Tokens"
-        : "Show All Tokens"}
+        ? "只顯示已選取的棋子"
+        : "顯示所有棋子"}
     </Button>
   );
 }
