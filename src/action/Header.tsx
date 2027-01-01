@@ -69,7 +69,7 @@ export default function Header({
               const themeMode = (await OBR.theme.getTheme()).mode;
               OBR.popover.open({
                 id: getPluginId("settings"),
-                url: `/src/settings/settings.html?themeMode=${themeMode}`,
+                url: `${import.meta.env.BASE_URL}src/settings/settings.html?themeMode=${themeMode}`,
                 height: 500,
                 width: 400,
               });
