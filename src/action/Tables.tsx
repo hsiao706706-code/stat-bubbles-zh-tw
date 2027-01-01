@@ -113,7 +113,7 @@ export function SceneTokensTable({
               )}
               {appState.operation !== "damage" && (
                 <TableHead title="生命值／生命值上限、暫時生命值">
-                  Stats
+                  數值
                 </TableHead>
               )}
               {appState.operation === "damage" && (
