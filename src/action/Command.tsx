@@ -241,7 +241,7 @@ export default function Command({
         >
           <div
             className={cn(
-              "flex size-7 items-c按 Enter justify-c按 Enter rounded-sm drop-shadow",
+              "flex size-7 items-center justify-center rounded-sm drop-shadow",
               {
                 "bg-mirage-50 dark:bg-mirage-800": targetIndex === commandCount,
                 "bg-mirage-50 group-hover/command-item:bg-mirage-50/70 dark:bg-mirage-900 dark:group-hover/command-item:bg-mirage-800/70":
@@ -379,7 +379,7 @@ function CommandItem({
     <div
       ref={divRef}
       className={cn(
-        "group/command-item flex w-full items-c按 Enter gap-2 rounded-sm p-1 pr-4 text-sm",
+        "group/command-item flex w-full items-center gap-2 rounded-sm p-1 pr-4 text-sm",
         {
           "bg-mirage-100 dark:bg-mirage-900": targetIndex === index,
           "bg-transparent hover:bg-mirage-100/70 dark:bg-transparent dark:hover:bg-mirage-900/70":
