@@ -8,7 +8,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import Command from "./Command";
-import { Action, BulkEditorState, Operation } from "./types";
+import { Action, BulkEditorState, 操作 } from "./types";
 import { Button } from "@/components/ui/button";
 import { GearIcon } from "@radix-ui/react-icons";
 import OBR from "@owlbear-rodeo/sdk";
@@ -44,20 +44,20 @@ export default function Header({
             onValueChange={(value) => {
               dispatch({
                 type: "set-operation",
-                operation: value as Operation,
+                operation: value as 操作,
               });
             }}
           >
             <SelectTrigger className="w-[180px]">
-              <SelectValue placeholder="Editor Mode" />
+              <SelectValue placeholder="編輯模式" />
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>
-                <SelectLabel>Operation</SelectLabel>
-                <SelectItem value="none">None</SelectItem>
-                <SelectItem value="damage">Damage</SelectItem>
-                <SelectItem value="healing">Heal</SelectItem>
-                <SelectItem value="overwrite">Overwrite Multiple</SelectItem>
+                <SelectLabel>操作</SelectLabel>
+                <SelectItem value="none">無</SelectItem>
+                <SelectItem value="damage">傷害</SelectItem>
+                <SelectItem value="healing">治療</SelectItem>
+                <SelectItem value="overwrite">批次覆寫</SelectItem>
               </SelectGroup>
             </SelectContent>
           </Select>
@@ -86,19 +86,19 @@ export default function Header({
             href={"https://www.patreon.com/SeamusFinlayson"}
           />
           <LinkButton
-            name="Change Log"
+            name="更新紀錄"
             icon={<History />}
             href={"https://www.patreon.com/collection/306916?view=expanded"}
           />
           <LinkButton
-            name="Instructions"
+            name="使用說明"
             icon={<QuestionMark />}
             href={
               "https://github.com/SeamusFinlayson/Bubbles-for-Owlbear-Rodeo?tab=readme-ov-file#how-it-works"
             }
           />
           <LinkButton
-            name="Report Bug"
+            name="回報錯誤"
             icon={<Bug />}
             href="https://discord.gg/WMp9bky4be"
           />
