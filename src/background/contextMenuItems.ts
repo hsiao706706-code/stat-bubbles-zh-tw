@@ -53,7 +53,7 @@ function createPlayerMenu(
     ],
     shortcut: "Shift + S",
     embed: {
-      url: `/src/contextMenu/contextMenu.html?themeMode=${themeMode}`,
+      url: `${import.meta.env.BASE_URL}src/contextMenu/contextMenu.html?themeMode=${themeMode}`,
       height: playerMenuHeight,
     },
   });
