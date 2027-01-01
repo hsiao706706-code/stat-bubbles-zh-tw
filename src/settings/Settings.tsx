@@ -219,7 +219,7 @@ export default function Settings(): JSX.Element {
                           );
                         }}
                       >
-                        + Offset
+                        + 偏移量
                       </AddSceneSettingButton>
                       <AddSceneSettingButton
                         visible={sceneSettings.justification === undefined}
@@ -380,7 +380,7 @@ function JustificationSettings({
             );
           }}
         >
-          {justification.toLowerCase()}
+          {justification === "TOP" ? "上方" : "下方"}
         </Button>
       }
       last={removeHandler === undefined}
