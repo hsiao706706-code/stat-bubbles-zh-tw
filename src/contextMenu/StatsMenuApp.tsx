@@ -109,7 +109,7 @@ export default function StatsMenuApp({
             writeNameToSelectedItem(target.value, updateName);
           }}
           inputProps={{
-            placeholder: "Name",
+            placeholder: "名稱",
             value: tokenName,
             onChange: (e) => {
               setTokenName(e.target.value);
@@ -144,7 +144,7 @@ export default function StatsMenuApp({
     >
       <div className="col-span-2 grid grid-cols-1 grid-rows-[12px_1fr_12px] justify-items-center gap-y-[1px]">
         <h2 className="col-span-2 flex justify-center self-start text-2xs font-medium tracking-wider text-text-secondary dark:text-text-secondary-dark">
-          HIT POINTS
+          生命值
         </h2>
         <BarInput
           parentValue={token.health}
@@ -161,15 +161,15 @@ export default function StatsMenuApp({
           animateOnlyWhenRootActive={true}
         ></BarInput>
         <h2 className="col-span-2 flex justify-center self-start text-2xs font-medium tracking-wider text-text-secondary dark:text-text-secondary-dark">
-          & MAXIMUM
+          & 上限
         </h2>
       </div>
 
       <div className="col-start-3 row-start-1 flex items-center justify-center">
         <div className="size-0">
           <TextRing
-            topText={"TEMPORARY"}
-            bottomText={"HIT POINTS"}
+            topText={"暫時"}
+            bottomText={"生命值"}
             letterSpacing={0.8}
           />
         </div>
@@ -186,7 +186,7 @@ export default function StatsMenuApp({
 
       <div className="col-start-4 row-start-1 flex items-center justify-center">
         <div className="size-0">
-          <TextRing topText={"ARMOR"} bottomText={"CLASS"} letterSpacing={1} />
+          <TextRing topText={"護甲"} bottomText={"等級"} letterSpacing={1} />
         </div>
       </div>
       <div className="col-start-4 row-start-1 flex size-full items-center justify-center">
@@ -213,12 +213,12 @@ export default function StatsMenuApp({
         {token.hideStats && true ? (
           <div className="inline-flex items-center gap-2 text-primary-800 hover:text-primary-800 dark:text-primary-dark-300 dark:hover:text-primary-dark-300">
             <BookLock />
-            <div>Dungeon Master Only</div>
+            <div>僅限 DM</div>
           </div>
         ) : (
           <div className="inline-flex items-center gap-2">
             <BookOpen />
-            <div>Player Editable</div>
+            <div>玩家可編輯</div>
           </div>
         )}
       </Button>
