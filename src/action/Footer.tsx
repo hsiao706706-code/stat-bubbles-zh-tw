@@ -44,7 +44,7 @@ export default function Footer({
       case "damage":
         return (
           <ActionButton
-            label={"Apply Damage"}
+            label={"套用傷害"}
             buttonProps={{
               onClick: () => {
                 applyHealthDiffToItems(
@@ -61,7 +61,7 @@ export default function Footer({
       case "healing":
         return (
           <ActionButton
-            label={"Apply Healing"}
+            label={"套用治療"}
             buttonProps={{
               onClick: () => {
                 applyHealthDiffToItems(
@@ -78,11 +78,11 @@ export default function Footer({
       case "overwrite":
         return (
           <ActionButton
-            label={"Overwrite"}
+            label={"覆寫"}
             buttonProps={{
               onClick: () => {
                 overwriteStats(
-                  appState.statOverwrites,
+                  appState.stat覆寫s,
                   appState.includedItems,
                   tokens,
                 );
@@ -112,7 +112,7 @@ export default function Footer({
         rollString.indexOf(":") + 1,
         rollString.indexOf(" ="),
       );
-      const titleString = `${roll.playerName} rolled `;
+      const titleString = `${roll.playerName} 擲出 `;
 
       return (
         <div
@@ -124,7 +124,7 @@ export default function Footer({
               <div className="float-end pr-0.5">GM</div>
             )}
             {roll.visibility === "PRIVATE" && (
-              <div className="float-end pr-0.5">Private</div>
+              <div className="float-end pr-0.5">私人</div>
             )}
             <p className="flex flex-wrap items-center gap-x-1">
               <span className="text-mirage-500 dark:text-mirage-400">
@@ -180,7 +180,7 @@ export default function Footer({
                 </Button>
               </TooltipTrigger>
               <TooltipContent>
-                <p>Roll Again</p>
+                <p>再次擲骰</p>
               </TooltipContent>
             </Tooltip>
 
@@ -199,7 +199,7 @@ export default function Footer({
                 </Button>
               </TooltipTrigger>
               <TooltipContent>
-                <p>Use Roll</p>
+                <p>使用此結果</p>
               </TooltipContent>
             </Tooltip>
           </div>
@@ -207,18 +207,18 @@ export default function Footer({
       );
     });
 
-  let valueDisplayString = "Make a roll";
+  let valueDisplayString = "請先擲骰";
   if (appState.value !== null)
     switch (appState.operation) {
       case "none":
       case "overwrite":
-        valueDisplayString = `Roll Result`;
+        valueDisplayString = `擲骰結果`;
         break;
       case "damage":
-        valueDisplayString = `Damage Result`;
+        valueDisplayString = `傷害結果`;
         break;
       case "healing":
-        valueDisplayString = `Healing Result`;
+        valueDisplayString = `治療結果`;
         break;
     }
 
@@ -240,73 +240,73 @@ export default function Footer({
           <StatStyledInput
             name="health"
             inputProps={{
-              value: appState.statOverwrites.hitPoints,
+              value: appState.stat覆寫s.hitPoints,
               onChange: (e) =>
                 dispatch({
                   type: "set-hit-points-overwrite",
-                  hitPointsOverwrite: e.target.value,
+                  hitPoints覆寫: e.target.value,
                 }),
               onBlur: (e) =>
                 dispatch({
                   type: "set-hit-points-overwrite",
-                  hitPointsOverwrite: toValidIntString(e.target.value),
+                  hitPoints覆寫: toValidIntString(e.target.value),
                 }),
               className: "min-w-[90px] w-full h-[36px]",
-              placeholder: "Unchanged",
+              placeholder: "不變",
             }}
           />
           <StatStyledInput
             name="maxHealth"
             inputProps={{
-              value: appState.statOverwrites.maxHitPoints,
+              value: appState.stat覆寫s.maxHitPoints,
               onChange: (e) =>
                 dispatch({
                   type: "set-max-hit-points-overwrite",
-                  maxHitPointsOverwrite: e.target.value,
+                  maxHitPoints覆寫: e.target.value,
                 }),
               onBlur: (e) =>
                 dispatch({
                   type: "set-max-hit-points-overwrite",
-                  maxHitPointsOverwrite: toValidIntString(e.target.value),
+                  maxHitPoints覆寫: toValidIntString(e.target.value),
                 }),
               className: "min-w-[90px] w-full h-[36px]",
-              placeholder: "Unchanged",
+              placeholder: "不變",
             }}
           />
           <StatStyledInput
             name="tempHealth"
             inputProps={{
-              value: appState.statOverwrites.tempHitPoints,
+              value: appState.stat覆寫s.tempHitPoints,
               onChange: (e) =>
                 dispatch({
                   type: "set-temp-hit-points-overwrite",
-                  tempHitPointsOverwrite: e.target.value,
+                  tempHitPoints覆寫: e.target.value,
                 }),
               onBlur: (e) =>
                 dispatch({
                   type: "set-temp-hit-points-overwrite",
-                  tempHitPointsOverwrite: toValidIntString(e.target.value),
+                  tempHitPoints覆寫: toValidIntString(e.target.value),
                 }),
               className: "min-w-[90px] w-full h-[36px]",
-              placeholder: "Unchanged",
+              placeholder: "不變",
             }}
           />
           <StatStyledInput
             name="armorClass"
             inputProps={{
-              value: appState.statOverwrites.armorClass,
+              value: appState.stat覆寫s.armorClass,
               onChange: (e) =>
                 dispatch({
                   type: "set-armor-class-overwrite",
-                  armorClassOverwrite: e.target.value,
+                  armorClass覆寫: e.target.value,
                 }),
               onBlur: (e) =>
                 dispatch({
                   type: "set-armor-class-overwrite",
-                  armorClassOverwrite: toValidIntString(e.target.value),
+                  armorClass覆寫: toValidIntString(e.target.value),
                 }),
               className: "min-w-[90px] w-full h-[36px]",
-              placeholder: "Unchanged",
+              placeholder: "不變",
             }}
           />
         </div>
@@ -314,7 +314,7 @@ export default function Footer({
       <div className="flex flex-wrap gap-2">
         <Popover open={diceMenuOpen} onOpenChange={setDiceMenuOpen}>
           <PopoverTrigger asChild>
-            <Button variant={"outline"}>Roll Log</Button>
+            <Button variant={"outline"}>擲骰紀錄</Button>
           </PopoverTrigger>
           <PopoverContent
             className="w-72 p-0"
@@ -324,7 +324,7 @@ export default function Footer({
             <ScrollArea className="h-full px-4">
               <div className="flex flex-col gap-2 py-3">
                 <button className="absolute size-0" name="root, does nothing" />
-                <h4 className="font-medium">Scene Roll Log</h4>
+                <h4 className="font-medium">Scene 擲骰紀錄</h4>
                 <Separator />
                 {appState.rolls.length > 0 ? (
                   <div className="flex flex-col justify-start gap-2">
