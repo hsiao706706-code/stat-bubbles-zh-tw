@@ -45,7 +45,7 @@ export default function Settings(): JSX.Element {
         <ScrollArea className="h-full 2xs:px-3 xs:px-4" type="scroll">
           <div className="flex flex-wrap items-center justify-between gap-2 pt-4">
             <div>
-              <h1 className="text-2xl font-light">Settings</h1>
+              <h1 className="text-2xl font-light">設定</h1>
               <p className="text-xs text-mirage-400">
                 <i>Stat Bubbles for D&D</i>
               </p>
@@ -58,13 +58,13 @@ export default function Settings(): JSX.Element {
                 href={"https://www.patreon.com/SeamusFinlayson"}
               />
               <LinkButton
-                name="Change Log"
+                name="更新紀錄"
                 size="large"
                 icon={<History />}
                 href={"https://www.patreon.com/collection/306916?view=expanded"}
               />
               <LinkButton
-                name="Instructions"
+                name="使用說明"
                 size="large"
                 icon={<QuestionMark />}
                 href={
@@ -72,7 +72,7 @@ export default function Settings(): JSX.Element {
                 }
               />
               <LinkButton
-                name="Report Bug"
+                name="回報錯誤"
                 size="large"
                 icon={<Bug />}
                 href="https://discord.gg/WMp9bky4be"
@@ -82,9 +82,9 @@ export default function Settings(): JSX.Element {
 
           <Tabs defaultValue="room" className="w-full py-4">
             <TabsList className="grid w-full grid-cols-2">
-              <TabsTrigger value="room">Room</TabsTrigger>
+              <TabsTrigger value="room">房間</TabsTrigger>
               <TabsTrigger value="scene">
-                {"Scene" +
+                {"場景" +
                   (sceneOverridesCount === 0
                     ? ""
                     : ` (${sceneOverridesCount})`)}
@@ -234,7 +234,7 @@ export default function Settings(): JSX.Element {
                           );
                         }}
                       >
-                        + Justification
+                        + 對齊位置
                       </AddSceneSettingButton>
                       <AddSceneSettingButton
                         visible={sceneSettings.healthBarsVisible === undefined}
@@ -255,7 +255,7 @@ export default function Settings(): JSX.Element {
                           );
                         }}
                       >
-                        + Show Health Bars
+                        + 顯示生命條
                       </AddSceneSettingButton>
                       <AddSceneSettingButton
                         visible={sceneSettings.nameTags === undefined}
@@ -268,7 +268,7 @@ export default function Settings(): JSX.Element {
                           );
                         }}
                       >
-                        + Name Tags
+                        + 名稱標籤
                       </AddSceneSettingButton>
                     </div>
                   )}
@@ -317,8 +317,8 @@ function VerticalOffsetSettings({
   return (
     <SettingsRow
       icon={<MoveVertical />}
-      label="Offset"
-      description="Move stat bubbles up or down"
+      label="偏移量"
+      description="上下移動狀態泡泡"
       action={
         <Input
           className="w-20 bg-mirage-50/30 focus:bg-mirage-50/40 dark:bg-mirage-950/40 dark:focus:bg-mirage-950/80"
@@ -365,8 +365,8 @@ function JustificationSettings({
           <AlignVerticalJustifyEnd />
         )
       }
-      label="Justification"
-      description="Snap stat bubbles to the top or bottom of tokens"
+      label="對齊位置"
+      description="將狀態泡泡固定於棋子上方或下方"
       action={
         <Button
           variant={"outline"}
@@ -414,8 +414,8 @@ function ShowHealthBarsSettings({
   return (
     <SettingsRow
       icon={<Drama />}
-      label="Show Health Bars"
-      description="Show dungeon master only health bars, but not the text, to players "
+      label="顯示生命條"
+      description="向玩家顯示僅 DM 可見的生命條，但不顯示數值文字。"
       action={
         <Switch
           inputProps={{
@@ -434,8 +434,8 @@ function ShowHealthBarsSettings({
       last={!healthBarsVisible && removeHandler === undefined}
     >
       <SubSettingsRow
-        label="Segments"
-        description="Only show when creatures drop to certain fractions of their health"
+        label="分段"
+        description="僅在生物生命值降至指定比例時顯示分段。"
         action={
           <Input
             className="w-20 bg-mirage-50/30 focus:bg-mirage-50/40 dark:bg-mirage-950/40 dark:focus:bg-mirage-950/80"
@@ -475,8 +475,8 @@ function NameTagSettings({
   return (
     <SettingsRow
       icon={<NameTag />}
-      label="Name Tags"
-      description="Custom name tags that never overlap with stat bubbles"
+      label="名稱標籤"
+      description="自訂名稱標籤，避免與狀態泡泡重疊。"
       action={
         <Switch
           inputProps={{
@@ -598,7 +598,7 @@ function RemoveSetting({
           variant={"ghost"}
           onClick={removeHandler}
         >
-          Restore Room Default
+          還原房間預設值
         </Button>
       </div>
     </div>
