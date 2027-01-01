@@ -121,7 +121,7 @@ export default function Footer({
         >
           <div className="">
             {roll.visibility === "GM" && (
-              <div className="float-end pr-0.5">GM</div>
+              <div className="float-end pr-0.5">DM</div>
             )}
             {roll.visibility === "PRIVATE" && (
               <div className="float-end pr-0.5">私人</div>
